@@ -1,7 +1,7 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-04T22:12:31.008Z
-! Homepage: https://github.com/PotcFdk/adfilters
-! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
+! Updated: 2026-12-04T22:43:34.440Z
+! Homepage: https://potcfdk.github.io/adfilters/
+! License: https://potcfdk.github.io/adfilters/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
 
 !instagram.com
