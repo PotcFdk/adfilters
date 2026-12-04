@@ -1,0 +1,1 @@
+Hides all login prompts.
