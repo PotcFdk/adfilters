@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Explore supported websites and see what this adblock ruleset changes."
+  >
+  <meta name="color-scheme" content="light dark">
+  <title>Adblock ruleset — supported websites</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f7fb;
+      --surface: #ffffff;
+      --text: #182235;
+      --muted: #596579;
+      --border: #dce2ec;
+      --accent: #3456c7;
+      --badge-background: #edf1ff;
+      --radius: 1rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0c1220;
+        --surface: #151e30;
+        --text: #edf2fb;
+        --muted: #b0bdd2;
+        --border: #2c3951;
+        --accent: #a7bcff;
+        --badge-background: #243253;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 5px;
+    }
+
+    .container {
+      width: min(100% - 2rem, 76rem);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1;
+      padding: 0.75rem 1rem;
+      transform: translateY(-200%);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .hero {
+      padding-block: clamp(3rem, 8vw, 6rem) 2.5rem;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 18ch;
+      margin-block: 0.5rem 1rem;
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    .intro {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .domain-nav {
+      margin-block: 1.5rem 3rem;
+    }
+
+    .domain-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .domain-nav a {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      text-decoration: none;
+    }
+
+    .domain-nav a:hover {
+      border-color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .website {
+      margin-block-end: 2rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      scroll-margin-top: 1.5rem;
+    }
+
+    .website-header {
+      padding: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .website h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      letter-spacing: -0.025em;
+    }
+
+    .description {
+      max-width: 80ch;
+      margin-block: 0.75rem 0;
+      white-space: pre-line;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      border-top: 1px solid var(--border);
+      background: var(--border);
+    }
+
+    figure {
+      min-width: 0;
+      margin: 0;
+      padding: 1rem;
+      background: var(--surface);
+    }
+
+    figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .label {
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--background);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .label-after {
+      background: var(--badge-background);
+      color: var(--accent);
+    }
+
+    .screenshot-link {
+      display: block;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+
+    .screenshot-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .unavailable {
+      margin: 0;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 1rem 3rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 42rem) {
+      .comparison {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to supported websites</a>
+
+  <header class="hero container">
+    <p class="eyebrow">Adblock ruleset</p>
+    <h1>Overview</h1>
+    <p class="intro">
+      Explore what this ruleset changes on each supported website.
+    </p>
+    <p>
+      <strong>3</strong>
+      supported domains
+    </p>
+  </header>
+
+  <main id="main" class="container" tabindex="-1">
+    
+      <nav class="domain-nav" aria-label="Supported websites">
+        <ul>
+          
+            <li>
+              <a href="#website-1">instagram.com</a>
+            </li>
+          
+            <li>
+              <a href="#website-2">reddit.com</a>
+            </li>
+          
+            <li>
+              <a href="#website-3">youtube.com</a>
+            </li>
+          
+        </ul>
+      </nav>
+
+      
+        
+
+        <article
+          class="website"
+          id="website-1"
+          aria-labelledby="heading-1"
+        >
+          <header class="website-header">
+            <h2 id="heading-1">instagram.com</h2>
+
+            
+              <p class="description">Hides all login prompts.</p>
+            
+          </header>
+
+          
+            <div class="comparison">
+              <figure>
+                <figcaption>
+                  <span class="label">Before</span>
+                  <span>Without this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/instagram.com/before.png"
+                  aria-label="View full-size before screenshot of instagram.com"
+                >
+                  <img
+                    src="./screenshots/instagram.com/before.png"
+                    alt="instagram.com before applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+
+              <figure>
+                <figcaption>
+                  <span class="label label-after">After</span>
+                  <span>With this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/instagram.com/after.png"
+                  aria-label="View full-size after screenshot of instagram.com"
+                >
+                  <img
+                    src="./screenshots/instagram.com/after.png"
+                    alt="instagram.com after applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+            </div>
+          
+        </article>
+      
+        
+
+        <article
+          class="website"
+          id="website-2"
+          aria-labelledby="heading-2"
+        >
+          <header class="website-header">
+            <h2 id="heading-2">reddit.com</h2>
+
+            
+              <p class="description">Unblurs everything, hides age gates and hides all login nudges.</p>
+            
+          </header>
+
+          
+            <div class="comparison">
+              <figure>
+                <figcaption>
+                  <span class="label">Before</span>
+                  <span>Without this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/reddit.com/before.png"
+                  aria-label="View full-size before screenshot of reddit.com"
+                >
+                  <img
+                    src="./screenshots/reddit.com/before.png"
+                    alt="reddit.com before applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+
+              <figure>
+                <figcaption>
+                  <span class="label label-after">After</span>
+                  <span>With this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/reddit.com/after.png"
+                  aria-label="View full-size after screenshot of reddit.com"
+                >
+                  <img
+                    src="./screenshots/reddit.com/after.png"
+                    alt="reddit.com after applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+            </div>
+          
+        </article>
+      
+        
+
+        <article
+          class="website"
+          id="website-3"
+          aria-labelledby="heading-3"
+        >
+          <header class="website-header">
+            <h2 id="heading-3">youtube.com</h2>
+
+            
+              <p class="description">Removes the &quot;Shorts&quot; and &quot;Most relevant&quot; sections from https://www.youtube.com/feed/subscriptions.</p>
+            
+          </header>
+
+          
+            <div class="comparison">
+              <figure>
+                <figcaption>
+                  <span class="label">Before</span>
+                  <span>Without this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/youtube.com/before.png"
+                  aria-label="View full-size before screenshot of youtube.com"
+                >
+                  <img
+                    src="./screenshots/youtube.com/before.png"
+                    alt="youtube.com before applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+
+              <figure>
+                <figcaption>
+                  <span class="label label-after">After</span>
+                  <span>With this ruleset</span>
+                </figcaption>
+                <a
+                  class="screenshot-link"
+                  href="./screenshots/youtube.com/after.png"
+                  aria-label="View full-size after screenshot of youtube.com"
+                >
+                  <img
+                    src="./screenshots/youtube.com/after.png"
+                    alt="youtube.com after applying this ruleset"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </a>
+              </figure>
+            </div>
+          
+        </article>
+      
+    
+  </main>
+
+  <footer class="container">
+    Screenshots are examples. Website appearance and filtering results may
+    change over time. Select a screenshot to view it at full size.
+  </footer>
+</body>
+</html>
