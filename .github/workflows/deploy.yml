@@ -13,10 +13,13 @@ jobs:
           persist-credentials: false
 
       - name: Install 💽
-        run: npm install
+        run: npm ci
 
       - name: Lint 🔎
         run: npm run lint
+
+      - name: Setup Resources 🖼️
+        run: npm run resources:setup
 
       - name: Build 🔧
         run: npm run build

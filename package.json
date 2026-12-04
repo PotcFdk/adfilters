@@ -16,10 +16,14 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.ts",
-    "dev:readme": "node --watch scripts/regenerate-readmes.ts",
+    "build:docs": "node scripts/generate-docs.ts",
+    "build:list": "node scripts/build.ts",
+    "build": "run-s build:*",
     "dev:build": "node --watch scripts/build.ts",
+    "dev:docs": "node --watch scripts/generate-docs.ts --watch",
     "lint": "aglint",
+    "resources:setup": "git fetch origin && git worktree add --track -B resources resources origin/resources",
+    "resources:sync": "git -C resources pull --ff-only",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
@@ -28,7 +32,8 @@
     "@tsconfig/strictest": "^2.0.9",
     "@types/node": "^26.6.11",
     "@types/nunjucks": "^3.2.6",
-    "chokidar": "^3.6.0",
+    "chokidar": "^6.0.0",
+    "npm-run-all2": "^9.1.0",
     "nunjucks": "^3.2.4",
     "typescript": "^7.0.2"
   }
