@@ -1,8 +1,13 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-04T17:20:38.782Z
+! Updated: 2026-12-04T18:29:57.334Z
 ! Homepage: https://github.com/PotcFdk/adfilters
 ! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
+
+!instagram.com
+!->login-prompt
+www.instagram.com##body > div:has(> #scrollview)
+www.instagram.com##main > div.html-div:has(div[role=dialog])
 
 !reddit.com
 !->age-gate
