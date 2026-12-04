@@ -1,5 +1,5 @@
-! Title: PotcFdk's AdFiilters
-! Updated: 2026-12-04T15:31:07.719Z
+! Title: PotcFdk's AdFilters
+! Updated: 2026-12-04T15:32:41.154Z
 ! Homepage: https://github.com/PotcFdk/adfilters
 ! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
