@@ -8,6 +8,6 @@ Written for [uBlock Origin](https://github.com/gorhill/uBlock).
 
 ## Supported Domains
 {% for domain in domains %}
-- [{{ domain }}]({{ domain }})  
+- [{{ domain }}](rules/{{ domain }})  
 {% include domain + "/README.md" ignore missing %}
 {% endfor %}
