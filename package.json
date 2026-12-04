@@ -1,0 +1,30 @@
+{
+  "name": "adfilters",
+  "version": "0.0.1",
+  "description": "A small collection of ad and annoyance filters.",
+  "homepage": "https://github.com/PotcFdk/adfilters#readme",
+  "bugs": {
+    "url": "https://github.com/PotcFdk/adfilters/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PotcFdk/adfilters.git"
+  },
+  "license": "Apache-2.0",
+  "author": "PotcFdk",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "build": "node build.ts",
+    "lint": "aglint",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@tsconfig/node26": "^26.0.2",
+		"@tsconfig/strictest": "^2.0.9",
+    "@adguard/aglint": "^3.0.3",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

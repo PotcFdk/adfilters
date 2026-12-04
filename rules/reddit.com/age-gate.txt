@@ -1,0 +1,4 @@
+! hide the overlay
+reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
+! allow scrolling
+reddit.com##body:remove-class(rpl-scroll-lock)
