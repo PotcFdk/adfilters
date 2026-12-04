@@ -1,0 +1,5 @@
+! remove the login prompt on profile pages
+www.instagram.com##body > div:has(> #scrollview)
+
+! remove login prompt on individual posts
+www.instagram.com##main > div.html-div:has(div[role=dialog])
