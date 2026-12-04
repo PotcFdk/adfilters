@@ -5,12 +5,12 @@ const ROOT = "rules";
 const NEWLINE = /[\r\n]+/;
 const COMMENT = /^!/;
 
-const rulePath = (domain: string, name: string) => path.join(ROOT, domain, name);
-const readRule = (domain: string, name: string) => readFileSync(rulePath(domain, name), "utf-8");
-
-using disposer = new DisposableStack();
+const filePath = (domain: string, name: string) => path.join(ROOT, domain, name);
+const readFile = (domain: string, name: string) => readFileSync(filePath(domain, name), "utf-8");
 
 mkdirSync("dist", { recursive: true });
+
+using disposer = new DisposableStack();
 const output = disposer.adopt(openSync("dist/list.txt", "w"), closeSync);
 
 // Header
@@ -22,10 +22,22 @@ const output = disposer.adopt(openSync("dist/list.txt", "w"), closeSync);
 
 // Body
 for (const domain of readdirSync(ROOT)) {
+    const files = readdirSync(path.join(ROOT, domain));
+
     appendFileSync(output, `\n!${domain}\n`);
-    for (const ruleFile of readdirSync(path.join(ROOT, domain))) {
-        appendFileSync(output, `!->${path.parse(ruleFile).name}\n`);
-        const rule = readRule(domain, ruleFile);
+
+    // Include the ruleset's README.md.
+    if (files.includes("README.md"))
+        appendFileSync(output, readFile(domain, "README.md")
+            .split(NEWLINE)
+            .map(line => `! // ${line}`)
+            .join("\n")
+        + "\n");
+
+    // Include all rule files of thie ruleset.
+    for (const ruleFile of files.filter(fileName => fileName.endsWith(".txt"))) {
+        appendFileSync(output, `!-> ${path.parse(ruleFile).name}\n`);
+        const rule = readFile(domain, ruleFile);
         appendFileSync(output, rule
             .split(NEWLINE)
             .map(line => line.trimEnd())
