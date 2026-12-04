@@ -1,5 +1,5 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-04T16:33:04.752Z
+! Updated: 2026-12-04T16:39:37.135Z
 ! Homepage: https://github.com/PotcFdk/adfilters
 ! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
@@ -10,7 +10,6 @@ reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
 reddit.com##body:remove-class(rpl-scroll-lock)
 reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt):remove()
 reddit.com##shreddit-blurred-container:remove-attr(blurred)
-
 
 !youtube.com
 !->subscriptions
