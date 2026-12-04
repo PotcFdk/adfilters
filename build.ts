@@ -13,8 +13,16 @@ using disposer = new DisposableStack();
 mkdirSync("dist", { recursive: true });
 const output = disposer.adopt(openSync("dist/list.txt", "w"), closeSync);
 
+// Header
+{
+    const headerLines = readFileSync("header.txt", "utf-8").split(NEWLINE).filter(line => line.trim().length > 0);
+    headerLines.splice(1, 0, `! Updated: ${new Date().toISOString()}`);
+    appendFileSync(output, headerLines.join("\n") + "\n");
+}
+
+// Body
 for (const domain of readdirSync(ROOT)) {
-    appendFileSync(output, `!${domain}\n`);
+    appendFileSync(output, `\n!${domain}\n`);
     for (const ruleFile of readdirSync(path.join(ROOT, domain))) {
         appendFileSync(output, `!->${path.parse(ruleFile).name}\n`);
         const rule = readRule(domain, ruleFile);
@@ -25,5 +33,4 @@ for (const domain of readdirSync(ROOT)) {
         )
         appendFileSync(output, "\n");
     }
-    appendFileSync(output, "\n");
 }
