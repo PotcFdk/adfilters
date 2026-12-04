@@ -13,3 +13,9 @@ reddit.com##shreddit-blurred-container:remove-attr(blurred)
 !reddit.com##shreddit-blurred-container:shadow(div > div.absolute):remove()
 !reddit.com##shreddit-blurred-container:shadow(div > span.inner):remove-class(blurred)
 !reddit.com##shreddit-blurred-container:shadow(div > span.inner):remove-attr(style)
+
+! right rail / recommendation thumbnails:
+! unblur
+reddit.com##reddit-pdp-right-rail-post img:remove-attr(style)
+! hide overlay
+reddit.com##div:has(> div > svg[icon-name=nsfw-fill])
