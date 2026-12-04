@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import packageJson from "../package.json" with { type: "json" };
 import nunjucks from "nunjucks";
+import { REPO_URL } from "./common/constants.ts";
 
 const WATCH_MODE = process.argv[2] === "--watch";
 
@@ -23,6 +24,7 @@ const env = nunjucks.configure(templatesDir, {
 
 env.addGlobal("package", packageJson);
 env.addGlobal("domains", domains);
+env.addGlobal("repo_url", REPO_URL);
 
 const subscribeUri = new URL("https://subscribe.adblockplus.org/");
 subscribeUri.searchParams.set("location", new URL("list.txt", packageJson.homepage).href);
