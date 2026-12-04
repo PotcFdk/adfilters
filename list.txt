@@ -1,15 +1,19 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-04T18:57:35.723Z
+! Updated: 2026-12-04T20:26:50.164Z
 ! Homepage: https://github.com/PotcFdk/adfilters
 ! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
 
 !instagram.com
+!->README
+Hides all login prompts.
 !->login-prompt
 www.instagram.com##body > div:has(> #scrollview)
 www.instagram.com##main > div.html-div:has(div[role=dialog])
 
 !reddit.com
+!->README
+Unblurs everything, hides age gates and hides all login nudges.
 !->age-gate
 reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
 reddit.com##body:remove-class(rpl-scroll-lock)
@@ -21,6 +25,8 @@ reddit.com##div:has(> div > svg[icon-name=nsfw-fill])
 reddit.com###left-sidebar-container
 
 !youtube.com
+!->README
+Removes the "Shorts" and "Most relevant" sections from https://www.youtube.com/feed/subscriptions.
 !->subscriptions
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Shorts))
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Most relevant))
