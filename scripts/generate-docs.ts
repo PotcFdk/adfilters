@@ -18,12 +18,17 @@ const domains = readdirSync(rulesPath)
 const templatesDir = [path.resolve("templates"), path.resolve("rules")];
 
 const env = nunjucks.configure(templatesDir, {
-    autoescape: false,
     noCache: true
 });
 
 env.addGlobal("package", packageJson);
 env.addGlobal("domains", domains);
+
+const subscribeUri = new URL("https://subscribe.adblockplus.org/");
+subscribeUri.searchParams.set("location", new URL("list.txt", packageJson.homepage).href);
+subscribeUri.searchParams.set("title", packageJson.name);
+
+env.addGlobal("subscribe_uri", subscribeUri.href);
 
 function renderReadme() {
     try {

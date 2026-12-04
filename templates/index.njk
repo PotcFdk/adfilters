@@ -217,6 +217,32 @@
       color: var(--muted);
     }
 
+    .install {
+      margin-bottom: 2rem;
+    }
+
+    .install-button {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border: 2px solid transparent;
+      border-radius: 0.65rem;
+      background: var(--accent);
+      color: var(--surface);
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .install-button:hover {
+      text-decoration: underline;
+    }
+
+    .install-hint {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
     footer {
       padding-block: 1rem 3rem;
       color: var(--muted);
@@ -245,6 +271,15 @@
       supported {% if domains | length == 1 %}domain{% else %}domains{% endif %}
     </p>
   </header>
+
+  <div class="container install">
+    <a class="install-button" href="{{ subscribe_uri | escape }}">
+      Install ruleset
+    </a>
+    <p class="install-hint">
+      Requires a compatible ad blocker with filter subscription support.
+    </p>
+  </div>
 
   <main id="main" class="container" tabindex="-1">
     {% if domains | length %}
