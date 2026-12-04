@@ -1,0 +1,5 @@
+!reddit.com
+!->age-gate
+reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
+reddit.com##body:remove-class(rpl-scroll-lock)
+
