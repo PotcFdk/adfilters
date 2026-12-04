@@ -8,7 +8,7 @@
     content="Explore supported websites and see what this adblock ruleset changes."
   >
   <meta name="color-scheme" content="light dark">
-  <title>PotcFdk's AdFilters</title>
+  <title>PotcFdk&#39;s AdFilters</title>
 
   <style>
     :root {
@@ -217,6 +217,32 @@
       color: var(--muted);
     }
 
+    .install {
+      margin-bottom: 2rem;
+    }
+
+    .install-button {
+      display: inline-block;
+      padding: 0.8rem 1.4rem;
+      border: 2px solid transparent;
+      border-radius: 0.65rem;
+      background: var(--accent);
+      color: var(--surface);
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .install-button:hover {
+      text-decoration: underline;
+    }
+
+    .install-hint {
+      margin-top: 0.65rem;
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
     footer {
       padding-block: 1rem 3rem;
       color: var(--muted);
@@ -236,7 +262,7 @@
 
   <header class="hero container">
     <p class="eyebrow">AdBlock / uBlock Origin ruleset</p>
-    <h1>PotcFdk's AdFilters</h1>
+    <h1>PotcFdk&#39;s AdFilters</h1>
     <p class="intro">
       A small collection of ad and annoyance filters.
     </p>
@@ -245,6 +271,15 @@
       supported domains
     </p>
   </header>
+
+  <div class="container install">
+    <a class="install-button" href="https://subscribe.adblockplus.org/?location=https%3A%2F%2Fpotcfdk.github.io%2Fadfilters%2Flist.txt&amp;title=PotcFdk%27s+AdFilters">
+      Install ruleset
+    </a>
+    <p class="install-hint">
+      Requires a compatible ad blocker with filter subscription support.
+    </p>
+  </div>
 
   <main id="main" class="container" tabindex="-1">
     
