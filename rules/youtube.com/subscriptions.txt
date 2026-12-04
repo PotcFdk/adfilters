@@ -1,0 +1,4 @@
+! remove shorts from subscriptions
+www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Shorts))
+! remove most relevant from subscriptions
+www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Most relevant))
