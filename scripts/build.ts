@@ -44,7 +44,7 @@ for (const domain of readdirSync(ROOT)) {
             .join("\n")
         + "\n");
 
-    // Include all rule files of thie ruleset.
+    // Include all rule files of this ruleset.
     for (const ruleFile of files.filter(fileName => fileName.endsWith(".txt"))) {
         appendFileSync(output, `!-> ${path.parse(ruleFile).name}\n`);
         const rule = readFile(domain, ruleFile);
