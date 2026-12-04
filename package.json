@@ -16,7 +16,7 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "build": "node build.ts",
+    "build": "node scripts/build.ts",
     "dev:readme": "node --watch scripts/regenerate-readmes.ts",
     "lint": "aglint",
     "test": "echo \"Error: no test specified\" && exit 1"
