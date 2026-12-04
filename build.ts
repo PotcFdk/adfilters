@@ -28,6 +28,8 @@ for (const domain of readdirSync(ROOT)) {
         const rule = readRule(domain, ruleFile);
         appendFileSync(output, rule
             .split(NEWLINE)
+            .map(line => line.trimEnd())
+            .filter(line => line.length > 0)
             .filter(line => !COMMENT.test(line))
             .join("\n")
         )
