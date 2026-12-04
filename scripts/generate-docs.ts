@@ -60,6 +60,8 @@ function copyResources() {
         recursive: true,
     });
     console.log("screenshots copied");
+    cpSync(fp("../LICENSE"), fp("../dist/LICENSE"));
+    console.log("LICENSE copied");
 }
 
 function buildEverything() {

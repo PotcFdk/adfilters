@@ -8,7 +8,7 @@
     content="Explore supported websites and see what this adblock ruleset changes."
   >
   <meta name="color-scheme" content="light dark">
-  <title>Adblock ruleset — supported websites</title>
+  <title>{{ package.name }}</title>
 
   <style>
     :root {
@@ -235,10 +235,10 @@
   <a class="skip-link" href="#main">Skip to supported websites</a>
 
   <header class="hero container">
-    <p class="eyebrow">Adblock ruleset</p>
-    <h1>Overview</h1>
+    <p class="eyebrow">AdBlock / uBlock Origin ruleset</p>
+    <h1>{{ package.name }}</h1>
     <p class="intro">
-      Explore what this ruleset changes on each supported website.
+      {{ package.description }}
     </p>
     <p>
       <strong>{{ domains | length }}</strong>

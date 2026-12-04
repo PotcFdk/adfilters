@@ -1,8 +1,8 @@
 {
-  "name": "adfilters",
+  "name": "PotcFdk's AdFilters",
   "version": "0.0.1",
   "description": "A small collection of ad and annoyance filters.",
-  "homepage": "https://github.com/PotcFdk/adfilters#readme",
+  "homepage": "https://potcfdk.github.io/adfilters/",
   "bugs": {
     "url": "https://github.com/PotcFdk/adfilters/issues"
   },

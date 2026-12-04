@@ -1,9 +1,11 @@
 import { appendFileSync, closeSync, mkdirSync, openSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import packageJson from "../package.json" with { type: "json" };
 
 const ROOT = "rules";
 const NEWLINE = /[\r\n]+/;
 const COMMENT = /^!/;
+const REPO_URL = /^(?:git\+)?(?<url>https:\/\/.+?)(?:\.git)?$/;
 
 const filePath = (domain: string, name: string) => path.join(ROOT, domain, name);
 const readFile = (domain: string, name: string) => readFileSync(filePath(domain, name), "utf-8");
@@ -15,9 +17,17 @@ const output = disposer.adopt(openSync("dist/list.txt", "w"), closeSync);
 
 // Header
 {
-    const headerLines = readFileSync("header.txt", "utf-8").split(NEWLINE).filter(line => line.trim().length > 0);
-    headerLines.splice(1, 0, `! Updated: ${new Date().toISOString()}`);
-    appendFileSync(output, headerLines.join("\n") + "\n");
+    const headers = {
+        Title: packageJson.name,
+        Updated: new Date().toISOString(),
+        Homepage: packageJson.homepage,
+        License: packageJson.homepage + "LICENSE",
+        Source: packageJson.repository.url.match(REPO_URL)?.groups?.["url"]
+    };
+    appendFileSync(output, Object.entries(headers)
+        .map(([k, v]) => `! ${k}: ${v}`)
+        .join("\n")
+        + "\n");
 }
 
 // Body

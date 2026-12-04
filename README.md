@@ -1,4 +1,5 @@
-# adfilters
+# PotcFdk's AdFilters
+### 🏠 https://potcfdk.github.io/adfilters/  
 A small collection of ad and annoyance filters.  
 Written for [uBlock Origin](https://github.com/gorhill/uBlock).  
 

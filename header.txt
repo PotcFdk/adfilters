@@ -1,4 +1,0 @@
-! Title: PotcFdk's AdFilters
-! Homepage: https://github.com/PotcFdk/adfilters
-! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
-! Source: https://github.com/PotcFdk/adfilters
