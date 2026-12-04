@@ -1,4 +1,15 @@
 ! hide the overlay
 reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
+
 ! allow scrolling
 reddit.com##body:remove-class(rpl-scroll-lock)
+
+! hide OP login prompt
+reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt):remove()
+! unblur OP
+reddit.com##shreddit-blurred-container:remove-attr(blurred)
+! unblur OP (alternative; not necessary since the above solution triggers it automatically)
+!reddit.com##shreddit-blurred-container:shadow(div.overlay):remove()
+!reddit.com##shreddit-blurred-container:shadow(div > div.absolute):remove()
+!reddit.com##shreddit-blurred-container:shadow(div > span.inner):remove-class(blurred)
+!reddit.com##shreddit-blurred-container:shadow(div > span.inner):remove-attr(style)
