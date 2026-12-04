@@ -1,0 +1,2 @@
+! remove the login sidebar
+reddit.com###left-sidebar-container
