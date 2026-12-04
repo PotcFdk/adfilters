@@ -1,5 +1,5 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-04T17:03:47.354Z
+! Updated: 2026-12-04T17:20:38.782Z
 ! Homepage: https://github.com/PotcFdk/adfilters
 ! License: https://raw.githubusercontent.com/PotcFdk/adfilters/refs/heads/master/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
@@ -8,7 +8,7 @@
 !->age-gate
 reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
 reddit.com##body:remove-class(rpl-scroll-lock)
-reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt):remove()
+reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt)
 reddit.com##shreddit-blurred-container:remove-attr(blurred)
 
 !youtube.com
