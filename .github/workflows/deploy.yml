@@ -21,6 +21,11 @@ jobs:
       - name: Setup Resources 🖼️
         run: npm run resources:setup
 
+      - name: Fetch Deployed List 📥
+        if: github.ref == 'refs/heads/master'
+        run: |
+          git fetch origin gh-pages --depth=1 || echo "No deployed list yet (first deploy?), skipping."
+
       - name: Build 🔧
         run: npm run build
 
