@@ -8,7 +8,7 @@ Written for [uBlock Origin](https://github.com/gorhill/uBlock).
 2. [Click here]({{ subscribe_uri }}) or manually subscribe to `https://potcfdk.github.io/adfilters/list.txt`.
 
 ## Supported Domains
-{% for domain in domains %}
+{% for domain in domains -%}
 - [{{ domain }}](rules/{{ domain }})  
 {% include domain + "/README.md" ignore missing %}
-{% endfor %}
+{%- endfor %}

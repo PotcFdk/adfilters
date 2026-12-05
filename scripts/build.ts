@@ -17,44 +17,45 @@ const output = disposer.adopt(openSync("dist/list.txt", "w"), closeSync);
 
 // Header
 {
-    const headers = {
-        Title: packageJson.name,
-        Updated: new Date().toISOString(),
-        Homepage: packageJson.homepage,
-        License: packageJson.homepage + "LICENSE",
-        Source: REPO_URL
-    };
-    appendFileSync(output, Object.entries(headers)
-        .map(([k, v]) => `! ${k}: ${v}`)
-        .join("\n")
-        + "\n");
+	const headers = {
+		Title: packageJson.name,
+		Updated: new Date().toISOString(),
+		Homepage: packageJson.homepage,
+		License: packageJson.homepage + "LICENSE",
+		Source: REPO_URL
+	};
+	appendFileSync(output, Object.entries(headers)
+		.map(([k, v]) => `! ${k}: ${v}`)
+		.join("\n")
+		+ "\n");
 }
 
 // Body
 for (const domain of readdirSync(ROOT)) {
-    const files = readdirSync(path.join(ROOT, domain));
+	const files = readdirSync(path.join(ROOT, domain));
 
-    appendFileSync(output, `\n!${domain}\n`);
+	appendFileSync(output, `\n!${domain}\n`);
 
-    // Include the ruleset's README.md.
-    if (files.includes("README.md"))
-        appendFileSync(output, readFile(domain, "README.md")
-            .split(NEWLINE)
-            .map(line => `! // ${line}`)
-            .join("\n")
-        + "\n");
+	// Include the ruleset's README.md.
+	if (files.includes("README.md"))
+		appendFileSync(output, readFile(domain, "README.md")
+			.trim()
+			.split(NEWLINE)
+			.map(line => `! // ${line}`)
+			.join("\n")
+		+ "\n");
 
-    // Include all rule files of this ruleset.
-    for (const ruleFile of files.filter(fileName => fileName.endsWith(".txt"))) {
-        appendFileSync(output, `!-> ${path.parse(ruleFile).name}\n`);
-        const rule = readFile(domain, ruleFile);
-        appendFileSync(output, rule
-            .split(NEWLINE)
-            .map(line => line.trimEnd())
-            .filter(line => line.length > 0)
-            .filter(line => !COMMENT.test(line))
-            .join("\n")
-        )
-        appendFileSync(output, "\n");
-    }
+	// Include all rule files of this ruleset.
+	for (const ruleFile of files.filter(fileName => fileName.endsWith(".txt"))) {
+		appendFileSync(output, `!-> ${path.parse(ruleFile).name}\n`);
+		const rule = readFile(domain, ruleFile);
+		appendFileSync(output, rule
+			.split(NEWLINE)
+			.map(line => line.trimEnd())
+			.filter(line => line.length > 0)
+			.filter(line => !COMMENT.test(line))
+			.join("\n")
+		)
+		appendFileSync(output, "\n");
+	}
 }

@@ -1,400 +1,400 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="{{ package.description }}"
-  >
-  <meta name="color-scheme" content="light dark">
-  <title>{{ package.name }}</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta
+		name="description"
+		content="{{ package.description }}"
+	>
+	<meta name="color-scheme" content="light dark">
+	<title>{{ package.name }}</title>
 
-  <style>
-    :root {
-      color-scheme: light dark;
-      --background: #f5f7fb;
-      --surface: #ffffff;
-      --text: #182235;
-      --muted: #596579;
-      --border: #dce2ec;
-      --accent: #3456c7;
-      --badge-background: #edf1ff;
-      --radius: 1rem;
-    }
+	<style>
+		:root {
+			color-scheme: light dark;
+			--background: #f5f7fb;
+			--surface: #ffffff;
+			--text: #182235;
+			--muted: #596579;
+			--border: #dce2ec;
+			--accent: #3456c7;
+			--badge-background: #edf1ff;
+			--radius: 1rem;
+		}
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --background: #0c1220;
-        --surface: #151e30;
-        --text: #edf2fb;
-        --muted: #b0bdd2;
-        --border: #2c3951;
-        --accent: #a7bcff;
-        --badge-background: #243253;
-      }
-    }
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--background: #0c1220;
+				--surface: #151e30;
+				--text: #edf2fb;
+				--muted: #b0bdd2;
+				--border: #2c3951;
+				--accent: #a7bcff;
+				--badge-background: #243253;
+			}
+		}
 
-    * {
-      box-sizing: border-box;
-    }
+		* {
+			box-sizing: border-box;
+		}
 
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        sans-serif;
-      line-height: 1.6;
-      overflow-wrap: anywhere;
-    }
+		body {
+			margin: 0;
+			background: var(--background);
+			color: var(--text);
+			font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+				sans-serif;
+			line-height: 1.6;
+			overflow-wrap: anywhere;
+		}
 
-    a {
-      color: var(--accent);
-      text-underline-offset: 0.2em;
-    }
+		a {
+			color: var(--accent);
+			text-underline-offset: 0.2em;
+		}
 
-    a:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 5px;
-    }
+		a:focus-visible,
+		summary:focus-visible {
+			outline: 3px solid var(--accent);
+			outline-offset: 5px;
+		}
 
-    .container {
-      width: min(100% - 2rem, 76rem);
-      margin-inline: auto;
-    }
+		.container {
+			width: min(100% - 2rem, 76rem);
+			margin-inline: auto;
+		}
 
-    .skip-link {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      z-index: 1;
-      padding: 0.75rem 1rem;
-      transform: translateY(-200%);
-      border-radius: 0.5rem;
-      background: var(--surface);
-    }
+		.skip-link {
+			position: absolute;
+			top: 1rem;
+			left: 1rem;
+			z-index: 1;
+			padding: 0.75rem 1rem;
+			transform: translateY(-200%);
+			border-radius: 0.5rem;
+			background: var(--surface);
+		}
 
-    .skip-link:focus {
-      transform: translateY(0);
-    }
+		.skip-link:focus {
+			transform: translateY(0);
+		}
 
-    .hero {
-      padding-block: clamp(3rem, 8vw, 6rem) 2.5rem;
-    }
+		.hero {
+			padding-block: clamp(3rem, 8vw, 6rem) 2.5rem;
+		}
 
-    .eyebrow {
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 750;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
+		.eyebrow {
+			color: var(--accent);
+			font-size: 0.8rem;
+			font-weight: 750;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
 
-    h1 {
-      max-width: 18ch;
-      margin-block: 0.5rem 1rem;
-      font-size: clamp(2.25rem, 6vw, 4.5rem);
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-    }
+		h1 {
+			max-width: 18ch;
+			margin-block: 0.5rem 1rem;
+			font-size: clamp(2.25rem, 6vw, 4.5rem);
+			line-height: 1.08;
+			letter-spacing: -0.045em;
+		}
 
-    .intro {
-      max-width: 62ch;
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
+		.intro {
+			max-width: 62ch;
+			color: var(--muted);
+			font-size: 1.1rem;
+		}
 
-    .domain-nav {
-      margin-block: 1.5rem 3rem;
-    }
+		.domain-nav {
+			margin-block: 1.5rem 3rem;
+		}
 
-    .domain-nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
+		.domain-nav ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.65rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
 
-    .domain-nav a {
-      display: inline-block;
-      padding: 0.4rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      text-decoration: none;
-    }
+		.domain-nav a {
+			display: inline-block;
+			padding: 0.4rem 0.85rem;
+			border: 1px solid var(--border);
+			border-radius: 999px;
+			background: var(--surface);
+			text-decoration: none;
+		}
 
-    .domain-nav a:hover {
-      border-color: var(--accent);
-      text-decoration: underline;
-    }
+		.domain-nav a:hover {
+			border-color: var(--accent);
+			text-decoration: underline;
+		}
 
-    .website {
-      margin-block-end: 2rem;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-      scroll-margin-top: 1.5rem;
-    }
+		.website {
+			margin-block-end: 2rem;
+			overflow: hidden;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			background: var(--surface);
+			scroll-margin-top: 1.5rem;
+		}
 
-    .website-header {
-      padding: clamp(1.25rem, 3vw, 2rem);
-    }
+		.website-header {
+			padding: clamp(1.25rem, 3vw, 2rem);
+		}
 
-    .website h2 {
-      margin: 0;
-      font-size: clamp(1.35rem, 3vw, 1.8rem);
-      letter-spacing: -0.025em;
-    }
+		.website h2 {
+			margin: 0;
+			font-size: clamp(1.35rem, 3vw, 1.8rem);
+			letter-spacing: -0.025em;
+		}
 
-    .description {
-      max-width: 80ch;
-      margin-block: 0.75rem 0;
-      white-space: pre-line;
-    }
+		.description {
+			max-width: 80ch;
+			margin-block: 0.75rem 0;
+			white-space: pre-line;
+		}
 
-    .comparison {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
-      border-top: 1px solid var(--border);
-      background: var(--border);
-    }
+		.comparison {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1px;
+			border-top: 1px solid var(--border);
+			background: var(--border);
+		}
 
-    figure {
-      min-width: 0;
-      margin: 0;
-      padding: 1rem;
-      background: var(--surface);
-    }
+		figure {
+			min-width: 0;
+			margin: 0;
+			padding: 1rem;
+			background: var(--surface);
+		}
 
-    figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+		figcaption {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.5rem;
+			margin-bottom: 0.85rem;
+			color: var(--muted);
+			font-size: 0.85rem;
+		}
 
-    .label {
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      background: var(--background);
-      color: var(--text);
-      font-weight: 700;
-    }
+		.label {
+			padding: 0.2rem 0.65rem;
+			border-radius: 999px;
+			background: var(--background);
+			color: var(--text);
+			font-weight: 700;
+		}
 
-    .label-after {
-      background: var(--badge-background);
-      color: var(--accent);
-    }
+		.label-after {
+			background: var(--badge-background);
+			color: var(--accent);
+		}
 
-    .screenshot-link {
-      display: block;
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      overflow: hidden;
-    }
+		.screenshot-link {
+			display: block;
+			border: 1px solid var(--border);
+			border-radius: 0.5rem;
+			overflow: hidden;
+		}
 
-    .screenshot-link img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
+		.screenshot-link img {
+			display: block;
+			width: 100%;
+			height: auto;
+		}
 
-    .unavailable {
-      margin: 0;
-      padding: 1.5rem;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-    }
+		.unavailable {
+			margin: 0;
+			padding: 1.5rem;
+			border-top: 1px solid var(--border);
+			color: var(--muted);
+		}
 
-    .install {
-      margin-bottom: 2rem;
-    }
+		.install {
+			margin-bottom: 2rem;
+		}
 
-    .install-button {
-      display: inline-block;
-      padding: 0.8rem 1.4rem;
-      border: 2px solid transparent;
-      border-radius: 0.65rem;
-      background: var(--accent);
-      color: var(--surface);
-      font-weight: 750;
-      text-align: center;
-      text-decoration: none;
-    }
+		.install-button {
+			display: inline-block;
+			padding: 0.8rem 1.4rem;
+			border: 2px solid transparent;
+			border-radius: 0.65rem;
+			background: var(--accent);
+			color: var(--surface);
+			font-weight: 750;
+			text-align: center;
+			text-decoration: none;
+		}
 
-    .install-button:hover {
-      text-decoration: underline;
-    }
+		.install-button:hover {
+			text-decoration: underline;
+		}
 
-    .install-hint {
-      margin-top: 0.65rem;
-      color: var(--muted);
-      font-size: 1.2rem;
-    }
+		.install-hint {
+			margin-top: 0.65rem;
+			color: var(--muted);
+			font-size: 1.2rem;
+		}
 
-    .repo-button {
-      display: inline-block;
-      margin-top: 0.5rem;
-      margin-left: 1rem;
-      padding: 0.8rem 1.4rem;
-      border: 1px solid var(--border);
-      border-radius: 0.65rem;
-      background: var(--surface);
-      color: var(--accent);
-      font-weight: 650;
-      text-decoration: none;
-    }
+		.repo-button {
+			display: inline-block;
+			margin-top: 0.5rem;
+			margin-left: 1rem;
+			padding: 0.8rem 1.4rem;
+			border: 1px solid var(--border);
+			border-radius: 0.65rem;
+			background: var(--surface);
+			color: var(--accent);
+			font-weight: 650;
+			text-decoration: none;
+		}
 
-    .repo-button:hover {
-      border-color: var(--accent);
-      text-decoration: underline;
-    }
+		.repo-button:hover {
+			border-color: var(--accent);
+			text-decoration: underline;
+		}
 
-    .octicon {
-      margin-right: 0.5rem;
-    }
+		.octicon {
+			margin-right: 0.5rem;
+		}
 
-    footer {
-      padding-block: 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
+		footer {
+			padding-block: 1rem 3rem;
+			color: var(--muted);
+			font-size: 0.9rem;
+		}
 
-    @media (max-width: 42rem) {
-      .comparison {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-  </style>
+		@media (max-width: 42rem) {
+			.comparison {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	</style>
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Skip to supported websites</a>
+	<a class="skip-link" href="#main">Skip to supported websites</a>
 
-  <header class="hero container">
-    <p class="eyebrow">AdBlock / uBlock Origin ruleset</p>
-    <h1>{{ package.name }}</h1>
-    <p class="intro">
-      {{ package.description }}
-    </p>
-    <p>
-      <strong>{{ domains | length }}</strong>
-      supported {% if domains | length == 1 %}domain{% else %}domains{% endif %}
-    </p>
-  </header>
+	<header class="hero container">
+		<p class="eyebrow">AdBlock / uBlock Origin ruleset</p>
+		<h1>{{ package.name }}</h1>
+		<p class="intro">
+			{{ package.description }}
+		</p>
+		<p>
+			<strong>{{ domains | length }}</strong>
+			supported {% if domains | length == 1 %}domain{% else %}domains{% endif %}
+		</p>
+	</header>
 
-  <div class="container install">
-    <a class="install-button" href="{{ subscribe_uri | escape }}">
-      Install ruleset
-    </a>
-    <a class="repo-button" href="{{ repo_url | escape }}" target="_blank">
-      <svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-mark-github" viewBox="0 0 24 24" height="1.5rem" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom">
-        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067
-        2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435
-        10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0
-        .92-.202 1.437-.719.382-.381.674-.718.944-.943"></path>
-      </svg>
-      View on GitHub
-    </a>
-    <p class="install-hint">
-      Requires a compatible ad blocker with filter subscription support.
-    </p>
-  </div>
+	<div class="container install">
+		<a class="install-button" href="{{ subscribe_uri | escape }}">
+			Install ruleset
+		</a>
+		<a class="repo-button" href="{{ repo_url | escape }}" target="_blank">
+			<svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-mark-github" viewBox="0 0 24 24" height="1.5rem" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom">
+				<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067
+				2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435
+				10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0
+				.92-.202 1.437-.719.382-.381.674-.718.944-.943"></path>
+			</svg>
+			View on GitHub
+		</a>
+		<p class="install-hint">
+			Requires a compatible ad blocker with filter subscription support.
+		</p>
+	</div>
 
-  <main id="main" class="container" tabindex="-1">
-    {% if domains | length %}
-      <nav class="domain-nav" aria-label="Supported websites">
-        <ul>
-          {% for domain in domains %}
-            <li>
-              <a href="#website-{{ loop.index }}">{{ domain | escape }}</a>
-            </li>
-          {% endfor %}
-        </ul>
-      </nav>
+	<main id="main" class="container" tabindex="-1">
+		{% if domains | length %}
+			<nav class="domain-nav" aria-label="Supported websites">
+				<ul>
+					{% for domain in domains %}
+						<li>
+							<a href="#website-{{ loop.index }}">{{ domain | escape }}</a>
+						</li>
+					{% endfor %}
+				</ul>
+			</nav>
 
-      {% for domain in domains %}
-        {% set shots = screenshots[domain] %}
+			{% for domain in domains %}
+				{% set shots = screenshots[domain] %}
 
-        <article
-          class="website"
-          id="website-{{ loop.index }}"
-          aria-labelledby="heading-{{ loop.index }}"
-        >
-          <header class="website-header">
-            <h2 id="heading-{{ loop.index }}">{{ domain | escape }}</h2>
+				<article
+					class="website"
+					id="website-{{ loop.index }}"
+					aria-labelledby="heading-{{ loop.index }}"
+				>
+					<header class="website-header">
+						<h2 id="heading-{{ loop.index }}">{{ domain | escape }}</h2>
 
-            {% if readmes[domain] %}
-              <p class="description">{{ readmes[domain] | escape }}</p>
-            {% else %}
-              <p class="description">Description coming soon.</p>
-            {% endif %}
-          </header>
+						{% if readmes[domain] %}
+							<p class="description">{{ readmes[domain] | escape }}</p>
+						{% else %}
+							<p class="description">Description coming soon.</p>
+						{% endif %}
+					</header>
 
-          {% if shots and shots.before and shots.after %}
-            <div class="comparison">
-              <figure>
-                <figcaption>
-                  <span class="label">Before</span>
-                  <span>Without this ruleset</span>
-                </figcaption>
-                <a
-                  class="screenshot-link"
-                  href="{{ shots.before | escape }}"
-                  aria-label="View full-size before screenshot of {{ domain | escape }}"
-                >
-                  <img
-                    src="{{ shots.before | escape }}"
-                    alt="{{ domain | escape }} before applying this ruleset"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </a>
-              </figure>
+					{% if shots and shots.before and shots.after %}
+						<div class="comparison">
+							<figure>
+								<figcaption>
+									<span class="label">Before</span>
+									<span>Without this ruleset</span>
+								</figcaption>
+								<a
+									class="screenshot-link"
+									href="{{ shots.before | escape }}"
+									aria-label="View full-size before screenshot of {{ domain | escape }}"
+								>
+									<img
+										src="{{ shots.before | escape }}"
+										alt="{{ domain | escape }} before applying this ruleset"
+										loading="lazy"
+										decoding="async"
+									>
+								</a>
+							</figure>
 
-              <figure>
-                <figcaption>
-                  <span class="label label-after">After</span>
-                  <span>With this ruleset</span>
-                </figcaption>
-                <a
-                  class="screenshot-link"
-                  href="{{ shots.after | escape }}"
-                  aria-label="View full-size after screenshot of {{ domain | escape }}"
-                >
-                  <img
-                    src="{{ shots.after | escape }}"
-                    alt="{{ domain | escape }} after applying this ruleset"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </a>
-              </figure>
-            </div>
-          {% else %}
-            <p class="unavailable">Screenshot comparison coming soon.</p>
-          {% endif %}
-        </article>
-      {% endfor %}
-    {% else %}
-      <p>No supported websites have been listed yet.</p>
-    {% endif %}
-  </main>
+							<figure>
+								<figcaption>
+									<span class="label label-after">After</span>
+									<span>With this ruleset</span>
+								</figcaption>
+								<a
+									class="screenshot-link"
+									href="{{ shots.after | escape }}"
+									aria-label="View full-size after screenshot of {{ domain | escape }}"
+								>
+									<img
+										src="{{ shots.after | escape }}"
+										alt="{{ domain | escape }} after applying this ruleset"
+										loading="lazy"
+										decoding="async"
+									>
+								</a>
+							</figure>
+						</div>
+					{% else %}
+						<p class="unavailable">Screenshot comparison coming soon.</p>
+					{% endif %}
+				</article>
+			{% endfor %}
+		{% else %}
+			<p>No supported websites have been listed yet.</p>
+		{% endif %}
+	</main>
 
-  <footer class="container">
-    Screenshots are examples. Website appearance and filtering results may
-    change over time. Select a screenshot to view it at full size.
-  </footer>
+	<footer class="container">
+		Screenshots are examples. Website appearance and filtering results may
+		change over time. Select a screenshot to view it at full size.
+	</footer>
 </body>
 </html>
