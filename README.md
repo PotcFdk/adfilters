@@ -14,4 +14,3 @@ Hides all login prompts.
 Unblurs everything, hides age gates and hides all login nudges.
 - [youtube.com](rules/youtube.com)  
 Removes the "Shorts" and "Most relevant" sections from https://www.youtube.com/feed/subscriptions.
-

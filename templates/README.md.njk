@@ -11,4 +11,4 @@ Written for [uBlock Origin](https://github.com/gorhill/uBlock).
 {% for domain in domains -%}
 - [{{ domain }}](rules/{{ domain }})  
 {% include domain + "/README.md" ignore missing %}
-{%- endfor %}
+{%- endfor -%}
