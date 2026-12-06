@@ -1,3 +1,6 @@
+! Category: unlock
+! Description: Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring.
+
 ! hide the overlay
 reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
 

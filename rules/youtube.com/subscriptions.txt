@@ -1,4 +1,8 @@
-! remove shorts from subscriptions
+! Category: tweaks
+! Description: Hides the "Shorts" and "Most relevant" sections from the subscriptions feed.
+
+! shorts
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Shorts))
-! remove most relevant from subscriptions
+
+! most relevant
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Most relevant))

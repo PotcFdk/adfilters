@@ -1,5 +1,8 @@
-! remove the login prompt on profile pages
+! Category: unlock
+! Description: Removes the login prompt on profile pages and individual posts.
+
+! profile pages
 www.instagram.com##body > div:has(> #scrollview)
 
-! remove the login prompt on individual posts
+! individual posts
 www.instagram.com##main > div.html-div:has(div[role=dialog])

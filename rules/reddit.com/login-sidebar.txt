@@ -1,2 +1,5 @@
+! Category: cleanup
+! Description: Removes the login sidebar that encourages creating an account.
+
 ! remove the login sidebar
 reddit.com###left-sidebar-container
