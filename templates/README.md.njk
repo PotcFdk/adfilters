@@ -5,10 +5,17 @@ Written for [uBlock Origin](https://github.com/gorhill/uBlock).
 
 ## Installation
 1. Install *uBlock Origin* or another compatible ad blocker.
-2. [Click here]({{ subscribe_uri }}) or manually subscribe to `https://potcfdk.github.io/adfilters/list.txt`.
+2. Pick a list and subscribe:
+{% for pkg in packages -%}
+   - **{{ pkg.name }}** — {{ pkg.description }}  
+     [Click here]({{ subscribe_uris[pkg.name] }}) or manually subscribe to `{{ list_urls[pkg.name] }}`.
+{% endfor %}
+## Rules
+**full** includes every rule,  
+**lite** is everything except the opinionated tweaks:
 
-## Supported Domains
-{% for domain in domains -%}
-- [{{ domain }}](rules/{{ domain }})  
-{% include domain + "/README.md" ignore missing %}
-{%- endfor -%}
+| Rule | Category |{% for pkg in packages %} **{{ pkg.name }}**{% if not loop.last %} |{% endif %}{% endfor %} | Description |
+|:-----|:---------|{% for pkg in packages %}{% if not loop.first %}|{% endif %}:---:{% endfor %}|:-----|
+{% for rule in matrix -%}
+| [{{ rule.domain }}/{{ rule.name }}](rules/{{ rule.domain }}/{{ rule.name }}.txt) | {{ rule.category }} | {{ rule.cells | join(" | ") }} | {{ rule.description | safe }} |
+{% endfor %}

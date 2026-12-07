@@ -24,6 +24,7 @@
 		"lint": "aglint",
 		"resources:setup": "git fetch origin && git worktree add --track -B resources resources origin/resources",
 		"resources:sync": "git -C resources pull --ff-only",
+		"pretest": "tsc",
 		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"devDependencies": {
