@@ -1,29 +1,26 @@
 ! Title: PotcFdk's AdFilters
-! Updated: 2026-12-05T01:44:42.139Z
+! Updated: 2026-12-07T19:57:57.839Z
 ! Homepage: https://potcfdk.github.io/adfilters/
 ! License: https://potcfdk.github.io/adfilters/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
 
 !instagram.com
-! // Hides all login prompts.
-!-> login-prompt
+!-> login-prompt | Removes the login prompt on profile pages and individual posts.
 www.instagram.com##body > div:has(> #scrollview)
 www.instagram.com##main > div.html-div:has(div[role=dialog])
 
 !reddit.com
-! // Unblurs everything, hides age gates and hides all login nudges.
-!-> age-gate
+!-> age-gate | Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring.
 reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
 reddit.com##body:remove-class(rpl-scroll-lock)
 reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt)
 reddit.com##shreddit-blurred-container:remove-attr(blurred)
 reddit.com##reddit-pdp-right-rail-post img:remove-attr(style)
 reddit.com##div:has(> div > svg[icon-name=nsfw-fill])
-!-> login-sidebar
+!-> login-sidebar | Removes the login sidebar that encourages creating an account.
 reddit.com###left-sidebar-container
 
 !youtube.com
-! // Removes the "Shorts" and "Most relevant" sections from https://www.youtube.com/feed/subscriptions.
-!-> subscriptions
+!-> subscriptions | Hides the "Shorts" and "Most relevant" sections from the subscriptions feed.
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Shorts))
 www.youtube.com##ytd-rich-shelf-renderer:has(span#title:has-text(Most relevant))

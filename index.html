@@ -103,7 +103,7 @@
 		.intro {
 			max-width: 62ch;
 			color: var(--muted);
-			font-size: 1.1rem;
+			font-size: 1.2rem;
 		}
 
 		.domain-nav {
@@ -150,12 +150,6 @@
 			margin: 0;
 			font-size: clamp(1.35rem, 3vw, 1.8rem);
 			letter-spacing: -0.025em;
-		}
-
-		.description {
-			max-width: 80ch;
-			margin-block: 0.75rem 0;
-			white-space: pre-line;
 		}
 
 		.comparison {
@@ -217,6 +211,47 @@
 			color: var(--muted);
 		}
 
+		.rules {
+			display: grid;
+			gap: 0.65rem;
+			margin: 1rem 0 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.rule {
+			padding: 0.75rem 1rem;
+			border: 1px solid var(--border);
+			border-radius: 0.5rem;
+			background: var(--background);
+		}
+
+		.rule-head {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0.5rem;
+		}
+
+		.rule-name {
+			font-weight: 750;
+		}
+
+		.rule-packages {
+			color: var(--muted);
+			font-size: 0.85rem;
+		}
+
+		.rule-packages span + span {
+			margin-left: 0.5rem;
+		}
+
+		.rule-description {
+			margin: 0.35rem 0 0;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
 		.install {
 			margin-bottom: 2rem;
 		}
@@ -224,7 +259,7 @@
 		.install-button {
 			display: inline-block;
 			padding: 0.8rem 1.4rem;
-			border: 2px solid transparent;
+			border: 1px solid transparent;
 			border-radius: 0.65rem;
 			background: var(--accent);
 			color: var(--surface);
@@ -237,6 +272,39 @@
 			text-decoration: underline;
 		}
 
+		.install-option {
+			display: inline-block;
+			margin-right: 1.5rem;
+			vertical-align: top;
+		}
+
+		.install-option:last-of-type {
+			margin-right: 0;
+		}
+
+		.install-button-lite {
+			display: inline-block;
+			padding: 0.8rem 1.4rem;
+			border: 1px solid var(--border);
+			border-radius: 0.65rem;
+			background: var(--surface);
+			color: var(--text);
+			font-weight: 750;
+			text-decoration: none;
+		}
+
+		.install-description {
+			max-width: 30ch;
+			margin: 0.5rem 0 0;
+			color: var(--muted);
+			font-size: 0.9rem;
+		}
+
+		.install-button-lite:hover {
+			border-color: var(--accent);
+			text-decoration: underline;
+		}
+
 		.install-hint {
 			margin-top: 0.65rem;
 			color: var(--muted);
@@ -245,8 +313,8 @@
 
 		.repo-button {
 			display: inline-block;
-			margin-top: 0.5rem;
 			margin-left: 1rem;
+			vertical-align: top;
 			padding: 0.8rem 1.4rem;
 			border: 1px solid var(--border);
 			border-radius: 0.65rem;
@@ -288,6 +356,9 @@
 		<p class="intro">
 			A small collection of ad and annoyance filters.
 		</p>
+		<p class="install-hint">
+			Requires a compatible ad blocker (developed and tested on <a href="https://github.com/gorhill/uBlock" target="_blank">uBlock Origin</a>).
+		</p>
 		<p>
 			<strong>3</strong>
 			supported domains
@@ -295,9 +366,27 @@
 	</header>
 
 	<div class="container install">
-		<a class="install-button" href="https://subscribe.adblockplus.org/?location=https%3A%2F%2Fpotcfdk.github.io%2Fadfilters%2Flist.txt&amp;title=PotcFdk%27s+AdFilters">
-			Install ruleset
-		</a>
+		
+			<div class="install-option">
+				<a
+					class="install-button"
+					href="https://subscribe.adblockplus.org/?location=https%3A%2F%2Fpotcfdk.github.io%2Fadfilters%2Flist.txt&amp;title=PotcFdk%27s+AdFilters"
+				>
+					Install full ruleset
+				</a>
+				<p class="install-description">Everything, including opinionated feed cleanup.</p>
+			</div>
+		
+			<div class="install-option">
+				<a
+					class="install-button install-button-lite"
+					href="https://subscribe.adblockplus.org/?location=https%3A%2F%2Fpotcfdk.github.io%2Fadfilters%2Flite.txt&amp;title=PotcFdk%27s+AdFilters+%28lite%29"
+				>
+					Install lite ruleset
+				</a>
+				<p class="install-description">Unrestricts content and removes various annoyances. Relatively unopinionated.</p>
+			</div>
+		
 		<a class="repo-button" href="https://github.com/PotcFdk/adfilters" target="_blank">
 			<svg data-component="Octicon" aria-hidden="true" focusable="false" class="octicon octicon-mark-github" viewBox="0 0 24 24" height="1.5rem" fill="currentColor" display="inline-block" overflow="visible" style="vertical-align:text-bottom">
 				<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067
@@ -307,9 +396,6 @@
 			</svg>
 			View on GitHub
 		</a>
-		<p class="install-hint">
-			Requires a compatible ad blocker (developed and tested on uBlock Origin).
-		</p>
 	</div>
 
 	<main id="main" class="container" tabindex="-1">
@@ -344,8 +430,20 @@
 						<h2 id="heading-1">instagram.com</h2>
 
 						
-							<p class="description">Hides all login prompts.
-</p>
+						
+							<ul class="rules">
+								
+									<li class="rule">
+										<div class="rule-head">
+											<span class="rule-name">login-prompt</span>
+											<span class="rule-packages">
+												<span>✅ full</span><span>☑️ lite</span>
+											</span>
+										</div>
+										<p class="rule-description">Removes the login prompt on profile pages and individual posts.</p>
+									</li>
+								
+							</ul>
 						
 					</header>
 
@@ -403,8 +501,30 @@
 						<h2 id="heading-2">reddit.com</h2>
 
 						
-							<p class="description">Unblurs everything, hides age gates and hides all login nudges.
-</p>
+						
+							<ul class="rules">
+								
+									<li class="rule">
+										<div class="rule-head">
+											<span class="rule-name">age-gate</span>
+											<span class="rule-packages">
+												<span>✅ full</span><span>☑️ lite</span>
+											</span>
+										</div>
+										<p class="rule-description">Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring.</p>
+									</li>
+								
+									<li class="rule">
+										<div class="rule-head">
+											<span class="rule-name">login-sidebar</span>
+											<span class="rule-packages">
+												<span>✅ full</span><span>☑️ lite</span>
+											</span>
+										</div>
+										<p class="rule-description">Removes the login sidebar that encourages creating an account.</p>
+									</li>
+								
+							</ul>
 						
 					</header>
 
@@ -462,8 +582,20 @@
 						<h2 id="heading-3">youtube.com</h2>
 
 						
-							<p class="description">Removes the &quot;Shorts&quot; and &quot;Most relevant&quot; sections from https://www.youtube.com/feed/subscriptions.
-</p>
+						
+							<ul class="rules">
+								
+									<li class="rule">
+										<div class="rule-head">
+											<span class="rule-name">subscriptions</span>
+											<span class="rule-packages">
+												<span>✅ full</span>
+											</span>
+										</div>
+										<p class="rule-description">Hides the &quot;Shorts&quot; and &quot;Most relevant&quot; sections from the subscriptions feed.</p>
+									</li>
+								
+							</ul>
 						
 					</header>
 
