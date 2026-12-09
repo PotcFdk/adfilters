@@ -1,11 +1,35 @@
 import { readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { type Category } from "../constants.ts";
+
+import type { Category } from "../constants.ts";
 import { RuleSet } from "./RuleSet.ts";
-import { type Renderable } from "./Renderable.ts";
+import type { Renderable } from "./Renderable.ts";
+
+function resolveDomainPath(directoryPath: string) {
+	return path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../rules", directoryPath);
+}
 
 export class DomainSet implements Renderable {
+	/** Creates a DomainSet object from a directory relative to the rules directory. */
+	public static fromDirectory(directoryPath: string): DomainSet {
+		const files = readdirSync(resolveDomainPath(directoryPath))
+			.filter(file => file.endsWith(".txt"));
+
+		return new DomainSet(
+			path.basename(directoryPath),
+			files.map(file => RuleSet.fromFile(path.join(directoryPath, file)))
+		);
+	}
+
+	/** Loads a DomainSet for every domain directory in the rules directory. */
+	public static loadAll(): DomainSet[] {
+		const rulesPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../rules");
+		return readdirSync(rulesPath)
+			.filter(domain => statSync(path.join(rulesPath, domain)).isDirectory())
+			.map(domain => this.fromDirectory(domain));
+	}
+
 	readonly #domain: string;
 	readonly #ruleFiles: RuleSet[];
 
@@ -22,27 +46,8 @@ export class DomainSet implements Renderable {
 		return this.#ruleFiles;
 	}
 
-	/** Creates a DomainSet object from a directory relative to the rules directory. */
-	public static fromDirectory(dirPath: string): DomainSet {
-		const files = readdirSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../rules", dirPath))
-			.filter(file => file.endsWith(".txt"));
-
-		return new DomainSet(
-			path.basename(dirPath),
-			files.map(file => RuleSet.fromFile(path.join(dirPath, file)))
-		);
-	}
-
-	/** Loads a DomainSet for every domain directory in the rules directory. */
-	public static loadAll(): DomainSet[] {
-		const rulesPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../rules");
-		return readdirSync(rulesPath)
-			.filter(domain => statSync(path.join(rulesPath, domain)).isDirectory())
-			.map(domain => DomainSet.fromDirectory(domain));
-	}
-
 	public render(categories?: readonly Category[]): string {
-		const ruleFiles = this.#ruleFiles.filter(file => categories ? categories.includes(file.category) : true);
+		const ruleFiles = this.#ruleFiles.filter(file => !categories || categories.includes(file.category));
 		if (ruleFiles.length === 0)
 			return "";
 		return [`!${this.domain}`, ...ruleFiles.map(file => file.render())].join("\n");
