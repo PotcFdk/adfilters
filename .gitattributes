@@ -1,2 +1,3 @@
 * text=auto eol=lf
 /rules/**/*.txt linguist-language=AdBlock linguist-detectable
+/eslint.config.js linguist-detectable=false
