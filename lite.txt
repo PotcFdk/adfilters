@@ -1,5 +1,5 @@
 ! Title: PotcFdk's AdFilters (lite)
-! Updated: 2026-12-07T19:57:57.839Z
+! Updated: 2026-12-22T13:20:30.660Z
 ! Homepage: https://potcfdk.github.io/adfilters/
 ! License: https://potcfdk.github.io/adfilters/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
@@ -11,7 +11,7 @@ www.instagram.com##main > div.html-div:has(div[role=dialog])
 
 !reddit.com
 !-> age-gate | Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring.
-reddit.com###configured-xpromo-blocking_xpromo_nsfw_blocking_desktop
+reddit.com##div[id^="configured-xpromo-"].rpl-dialog.configured-xpromo
 reddit.com##body:remove-class(rpl-scroll-lock)
 reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt)
 reddit.com##shreddit-blurred-container:remove-attr(blurred)
