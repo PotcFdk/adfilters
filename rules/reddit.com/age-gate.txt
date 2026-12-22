@@ -2,7 +2,7 @@
 ! Description: Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring.
 
 ! hide the overlay
-reddit.com##div[id^="configured-xpromo-"].rpl-dialog.configured-xpromo
+reddit.com##div[id^="configured-xpromo-"].configured-xpromo
 
 ! fix scrolling
 reddit.com##body:remove-class(rpl-scroll-lock)
