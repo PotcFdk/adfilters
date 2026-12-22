@@ -1,0 +1,11 @@
+! Category: unlock
+! Description: Removes the login prompt and related gradient overlays and fixes scrolling.
+
+! hide the login modal
+nytimes.com##div[data-campaign="AUTH_LOGIN_MODAL"]
+
+! remove the gradient overlay
+nytimes.com##div[class^="css-"]:matches-css(background-image: /linear-gradient/):remove()
+
+! fix scrolling
+nytimes.com##div#app > div > div.vi-gateway-container:remove-class(/^css-/)

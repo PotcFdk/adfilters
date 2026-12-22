@@ -18,6 +18,7 @@ Written for [uBlock Origin](https://github.com/gorhill/uBlock).
 | Rule | Category | **full** | **lite** | Description |
 |:-----|:---------|:---:|:---:|:-----|
 | [instagram.com/login-prompt](rules/instagram.com/login-prompt.txt) | unlock | ✅ | ☑️ | Removes the login prompt on profile pages and individual posts. |
+| [nytimes.com/login-prompt](rules/nytimes.com/login-prompt.txt) | unlock | ✅ | ☑️ | Removes the login prompt and related gradient overlays and fixes scrolling. |
 | [reddit.com/age-gate](rules/reddit.com/age-gate.txt) | unlock | ✅ | ☑️ | Bypasses forced NSFW login prompts along with no-scroll overlays and content blurring. |
 | [reddit.com/login-sidebar](rules/reddit.com/login-sidebar.txt) | cleanup | ✅ | ☑️ | Removes the login sidebar that encourages creating an account. |
 | [youtube.com/subscriptions](rules/youtube.com/subscriptions.txt) | tweaks | ✅ |  | Hides the "Shorts" and "Most relevant" sections from the subscriptions feed. |
