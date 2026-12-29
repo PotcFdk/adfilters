@@ -22,3 +22,7 @@ reddit.com##shreddit-blurred-container:remove-attr(blurred)
 reddit.com##reddit-pdp-right-rail-post img:remove-attr(style)
 ! hide overlay
 reddit.com##reddit-pdp-right-rail-post div:has(> div > svg[icon-name=nsfw-fill])
+
+! faceplates:
+! unblur thumbnails
+reddit.com##faceplate-img:remove-class(thumbnail-blur)
