@@ -1,5 +1,5 @@
 ! Title: PotcFdk's AdFilters (lite)
-! Updated: 2026-12-29T15:01:33.961Z
+! Updated: 2026-12-29T15:14:53.941Z
 ! Homepage: https://potcfdk.github.io/adfilters/
 ! License: https://potcfdk.github.io/adfilters/LICENSE
 ! Source: https://github.com/PotcFdk/adfilters
@@ -23,5 +23,6 @@ reddit.com##xpromo-nsfw-blocking-container:shadow(div.prompt)
 reddit.com##shreddit-blurred-container:remove-attr(blurred)
 reddit.com##reddit-pdp-right-rail-post img:remove-attr(style)
 reddit.com##reddit-pdp-right-rail-post div:has(> div > svg[icon-name=nsfw-fill])
+reddit.com##faceplate-img:remove-class(thumbnail-blur)
 !-> login-sidebar | Removes the login sidebar that encourages creating an account.
 reddit.com###left-sidebar-container
