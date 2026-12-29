@@ -21,4 +21,4 @@ reddit.com##shreddit-blurred-container:remove-attr(blurred)
 ! unblur
 reddit.com##reddit-pdp-right-rail-post img:remove-attr(style)
 ! hide overlay
-reddit.com##div:has(> div > svg[icon-name=nsfw-fill])
+reddit.com##reddit-pdp-right-rail-post div:has(> div > svg[icon-name=nsfw-fill])
